@@ -271,3 +271,67 @@ footer > a:hover {
         grid-template-columns: 1fr;
     }
 }
+
+.plot-grid .grid-minor {
+    stroke: #eef1f5;
+    stroke-width: 0.6;
+}
+
+.plot-grid .grid-major {
+    stroke: #dce2e9;
+    stroke-width: 0.8;
+}
+
+.plot-axes {
+    fill: none;
+    stroke: #303846;
+    stroke-width: 1;
+}
+
+.axis-label {
+    fill: #303846;
+    font-size: 9px;
+    paint-order: stroke;
+    stroke: white;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+
+.x-label {
+    text-anchor: middle;
+}
+
+.axis-name {
+    fill: #303846;
+    font-size: 13px;
+}
+
+#plot-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    margin-top: 12px;
+}
+
+.radius-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.radius-legend::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--radius-color);
+    border-radius: 50%;
+}
+
+#plot-caption {
+    margin: 10px 0 0;
+    color: #5b6470;
+    font-size: 13px;
+    line-height: 1.5;
+}
