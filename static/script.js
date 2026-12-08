@@ -106,25 +106,52 @@ function drawAxes(radii) {
 function drawPoints(radii) {
     const visible = results.filter((item) => radii.includes(Number(item.r)));
 
-    for (const item of [...visible].sort((a, b) => Number(b.r) - Number(a.r))) {
-        const point = svgElement("circle", {
-            cx: plotCenter + Number(item.x) * plotScale,
-            cy: plotCenter - Number(item.y) * plotScale,
-            r: 3 + Number(item.r) * 2,
-            fill: "none",
-            stroke: radiusColors[Number(item.r) - 1],
-            "stroke-width": 2,
-            "stroke-dasharray": item.hit ? "none" : "3 2",
-            "data-point-radius": item.r,
-        });
-        point.append(
-            svgElement(
-                "title",
-                {},
-                `(${item.x}; ${item.y}), R = ${item.r}: ${item.hit ? "попадание" : "промах"}`,
-            ),
-        );
-        plot.append(point);
+    const groups = new Map();
+
+    for (const item of visible) {
+        const key = `${Number(item.x)}:${Number(item.y)}`;
+
+        if (!groups.has(key)) {
+            groups.set(key, new Map());
+        }
+
+        groups.get(key).set(Number(item.r), item);
+    }
+
+    for (const group of groups.values()) {
+        const items = [...group.values()].sort((a, b) => Number(a.r) - Number(b.r));
+        const first = items[0];
+        const cx = plotCenter + Number(first.x) * plotScale;
+        const cy = plotCenter - Number(first.y) * plotScale;
+
+        for (let index = items.length - 1; index >= 0; index--) {
+            const item = items[index];
+            const radius = 4.5 + index * 4.5;
+            const marker = svgElement("g");
+            marker.append(
+                svgElement("title", {},
+                    `(${item.x}; ${item.y}), R = ${item.r}: ${item.hit ? "попадание" : "промах"}`),
+                svgElement("circle", {
+                    cx,
+                    cy,
+                    r: radius,
+                    fill: index === 0 ? "white" : "none",
+                    stroke: "white",
+                    "stroke-width": 5,
+                }),
+                svgElement("circle", {
+                    cx,
+                    cy,
+                    r: radius,
+                    fill: index === 0 ? radiusColors[Number(item.r) - 1] : "none",
+                    stroke: radiusColors[Number(item.r) - 1],
+                    "stroke-width": 2.5,
+                    "stroke-dasharray": item.hit ? "none" : "3 2",
+                    "data-point-radius": item.r,
+                }),
+            );
+            plot.append(marker);
+        }
     }
 
     const yText = document.querySelector("#y-value").value.trim().replace(",", ".");
@@ -143,7 +170,6 @@ function drawPoints(radii) {
         plot.append(preview);
     }
 
-    return visible.length;
 }
 
 function draw() {
@@ -156,7 +182,7 @@ function draw() {
     }
 
     drawAxes(radii);
-    const count = drawPoints(radii);
+    drawPoints(radii);
     const legend = document.querySelector("#plot-legend");
     legend.replaceChildren();
 
@@ -169,7 +195,7 @@ function draw() {
     }
 
     document.querySelector("#plot-caption").textContent = radii.length
-        ? `Показано проверок: ${count}. Цвет кольца соответствует R; сплошное кольцо — попадание, пунктирное — промах. Совпадающие точки показаны вложенными кольцами. Крестик — введённая точка.`
+        ? ""
         : "Выберите один или несколько R. Шаг сетки — 0,5; масштаб одинаков для всех радиусов.";
 }
 
