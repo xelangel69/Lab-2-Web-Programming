@@ -329,13 +329,3 @@ footer > a:hover {
     border-radius: 50%;
 }
 
-#plot-caption:empty {
-    display: none;
-}
-
-#plot-caption {
-    margin: 10px 0 0;
-    color: #5b6470;
-    font-size: 13px;
-    line-height: 1.5;
-}

@@ -194,9 +194,6 @@ function draw() {
         legend.append(label);
     }
 
-    document.querySelector("#plot-caption").textContent = radii.length
-        ? ""
-        : "Выберите один или несколько R. Шаг сетки — 0,5; масштаб одинаков для всех радиусов.";
 }
 
 function render() {
